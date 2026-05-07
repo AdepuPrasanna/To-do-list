@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow – To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">TaskFlow</span>
+    </div>
+
+    <nav class="lists-nav">
+      <div class="nav-label">MY LISTS</div>
+      <ul id="listNav"></ul>
+      <button class="add-list-btn" id="addListBtn">
+        <i class="fa fa-plus"></i> New List
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num" id="totalTasks">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="doneTasks">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="pendingTasks">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="main-header">
+      <div class="header-left">
+        <h1 id="currentListName">All Tasks</h1>
+        <p id="currentDate" class="date-tag"></p>
+      </div>
+      <div class="header-right">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="pending">Pending</button>
+          <button class="filter-tab" data-filter="completed">Completed</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="add-task-bar">
+      <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off"/>
+      <input type="datetime-local" id="taskDateTime"/>
+      <button id="addTaskBtn"><i class="fa fa-arrow-right"></i></button>
+    </div>
+
+    <div id="taskList" class="task-list"></div>
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">◎</div>
+      <p>No tasks here yet.<br/>Add one above to get started.</p>
+    </div>
+  </main>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h2>Edit Task</h2>
+      <input type="text" id="editTaskInput" placeholder="Task title"/>
+      <input type="datetime-local" id="editDateTime"/>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelEdit">Cancel</button>
+        <button class="btn-save" id="saveEdit">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New List Modal -->
+  <div class="modal-overlay" id="listModalOverlay">
+    <div class="modal">
+      <h2>Create New List</h2>
+      <input type="text" id="newListInput" placeholder="List name..."/>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelList">Cancel</button>
+        <button class="btn-save" id="saveList">Create List</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
